@@ -1,18 +1,18 @@
-From 294dacb1bb90bfa4de5b0d02720ef8b3adf48209 Mon Sep 17 00:00:00 2001
+From 63c6da990d230f1e6b1d1f0bde6d6ef822be1bd8 Mon Sep 17 00:00:00 2001
 From: Jonas Karlman <jonas@kwiboo.se>
 Date: Wed, 17 Dec 2025 00:45:07 +0000
-Subject: [PATCH 05/10] VideoLayerBridgeDRMPRIME: release buffer early
+Subject: [PATCH] VideoLayerBridgeDRMPRIME: release buffer early
 
 ---
  .../VideoRenderers/HwDecRender/VideoLayerBridgeDRMPRIME.cpp   | 4 ++++
  1 file changed, 4 insertions(+)
 
 diff --git a/xbmc/cores/VideoPlayer/VideoRenderers/HwDecRender/VideoLayerBridgeDRMPRIME.cpp b/xbmc/cores/VideoPlayer/VideoRenderers/HwDecRender/VideoLayerBridgeDRMPRIME.cpp
-index 34d1ab6235..008d0a8488 100644
+index 54509e2..e1d20d8 100644
 --- a/xbmc/cores/VideoPlayer/VideoRenderers/HwDecRender/VideoLayerBridgeDRMPRIME.cpp
 +++ b/xbmc/cores/VideoPlayer/VideoRenderers/HwDecRender/VideoLayerBridgeDRMPRIME.cpp
-@@ -213,6 +213,10 @@ void CVideoLayerBridgeDRMPRIME::UpdateVideoPlane()
-   if (!m_buffer || !m_buffer->m_fb_id)
+@@ -236,6 +236,10 @@ void CVideoLayerBridgeDRMPRIME::UpdateVideoPlane()
+   if (!m_buffer || !m_fb_id)
      return;
  
 +  // release the buffer that is no longer presented on screen
@@ -20,8 +20,8 @@ index 34d1ab6235..008d0a8488 100644
 +  m_prev_buffer = nullptr;
 +
    auto plane = m_DRM->GetVideoPlane();
-   m_DRM->AddProperty(plane, "FB_ID", m_buffer->m_fb_id);
-   m_DRM->AddProperty(plane, "CRTC_ID", m_DRM->GetCrtc()->GetCrtcId());
+   if (!plane)
+     return;
 -- 
-2.34.1
+2.43.0
 
