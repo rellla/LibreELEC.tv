@@ -1,4 +1,4 @@
-From 52ae5cdd756ee1c0ab6661735f7c17af562b8e1c Mon Sep 17 00:00:00 2001
+From d54727c6cb826b4db341d04799f7d7312d77d1af Mon Sep 17 00:00:00 2001
 From: Christian Hewitt <christianshewitt@gmail.com>
 Date: Wed, 28 Oct 2026 13:56:50 +0000
 Subject: [PATCH] VideoPlayer: fall back to software when DRMPRIME has no
@@ -28,7 +28,7 @@ Signed-off-by: Christian Hewitt <christianshewitt@gmail.com>
  6 files changed, 27 insertions(+), 4 deletions(-)
 
 diff --git a/xbmc/cores/VideoPlayer/DVDCodecs/Video/DVDVideoCodec.h b/xbmc/cores/VideoPlayer/DVDCodecs/Video/DVDVideoCodec.h
-index 08933a0c10..ca3ff3fce7 100644
+index 08933a0..ca3ff3f 100644
 --- a/xbmc/cores/VideoPlayer/DVDCodecs/Video/DVDVideoCodec.h
 +++ b/xbmc/cores/VideoPlayer/DVDCodecs/Video/DVDVideoCodec.h
 @@ -252,8 +252,10 @@ public:
@@ -44,7 +44,7 @@ index 08933a0c10..ca3ff3fce7 100644
  protected:
    CProcessInfo &m_processInfo;
 diff --git a/xbmc/cores/VideoPlayer/DVDCodecs/Video/DVDVideoCodecDRMPRIME.cpp b/xbmc/cores/VideoPlayer/DVDCodecs/Video/DVDVideoCodecDRMPRIME.cpp
-index d80c57fc18..28b84c2541 100644
+index d80c57f..28b84c2 100644
 --- a/xbmc/cores/VideoPlayer/DVDCodecs/Video/DVDVideoCodecDRMPRIME.cpp
 +++ b/xbmc/cores/VideoPlayer/DVDCodecs/Video/DVDVideoCodecDRMPRIME.cpp
 @@ -232,6 +232,8 @@ enum AVPixelFormat CDVDVideoCodecDRMPRIME::GetFormat(struct AVCodecContext* avct
@@ -78,7 +78,7 @@ index d80c57fc18..28b84c2541 100644
      Drain();
  
 diff --git a/xbmc/cores/VideoPlayer/DVDCodecs/Video/DVDVideoCodecDRMPRIME.h b/xbmc/cores/VideoPlayer/DVDCodecs/Video/DVDVideoCodecDRMPRIME.h
-index 585bba258b..3055a4ef59 100644
+index 585bba2..3055a4e 100644
 --- a/xbmc/cores/VideoPlayer/DVDCodecs/Video/DVDVideoCodecDRMPRIME.h
 +++ b/xbmc/cores/VideoPlayer/DVDCodecs/Video/DVDVideoCodecDRMPRIME.h
 @@ -12,6 +12,7 @@
@@ -106,7 +106,7 @@ index 585bba258b..3055a4ef59 100644
    AVFrame* m_pFrame = nullptr;
    AVFrame* m_pFilterFrame = nullptr;
 diff --git a/xbmc/cores/VideoPlayer/DVDCodecs/Video/DVDVideoCodecFFmpeg.cpp b/xbmc/cores/VideoPlayer/DVDCodecs/Video/DVDVideoCodecFFmpeg.cpp
-index da85398def..1790be4cd8 100644
+index 34ba54e..092e65d 100644
 --- a/xbmc/cores/VideoPlayer/DVDCodecs/Video/DVDVideoCodecFFmpeg.cpp
 +++ b/xbmc/cores/VideoPlayer/DVDCodecs/Video/DVDVideoCodecFFmpeg.cpp
 @@ -995,13 +995,14 @@ void CDVDVideoCodecFFmpeg::Reset()
@@ -126,7 +126,7 @@ index da85398def..1790be4cd8 100644
  
  CDVDVideoCodec::VCReturn CDVDVideoCodecFFmpeg::HandleHwFatal()
 diff --git a/xbmc/cores/VideoPlayer/DVDCodecs/Video/DVDVideoCodecFFmpeg.h b/xbmc/cores/VideoPlayer/DVDCodecs/Video/DVDVideoCodecFFmpeg.h
-index b84fee9b0b..bd6ff18e3b 100644
+index b84fee9..bd6ff18 100644
 --- a/xbmc/cores/VideoPlayer/DVDCodecs/Video/DVDVideoCodecFFmpeg.h
 +++ b/xbmc/cores/VideoPlayer/DVDCodecs/Video/DVDVideoCodecFFmpeg.h
 @@ -37,7 +37,7 @@ public:
@@ -139,10 +139,10 @@ index b84fee9b0b..bd6ff18e3b 100644
    const char* GetName() override { return m_name.c_str(); }; // m_name is never changed after open
    unsigned GetConvergeCount() override;
 diff --git a/xbmc/cores/VideoPlayer/VideoPlayerVideo.cpp b/xbmc/cores/VideoPlayer/VideoPlayerVideo.cpp
-index 94e97dd2e0..f274a8c0b8 100644
+index c8f609f..59b4e51 100644
 --- a/xbmc/cores/VideoPlayer/VideoPlayerVideo.cpp
 +++ b/xbmc/cores/VideoPlayer/VideoPlayerVideo.cpp
-@@ -657,7 +657,15 @@ bool CVideoPlayerVideo::ProcessDecoderOutput(double &frametime, double &pts)
+@@ -688,7 +688,15 @@ bool CVideoPlayerVideo::ProcessDecoderOutput(double &frametime, double &pts)
        SendMessage(msg, 10);
      }
  

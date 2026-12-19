@@ -1,4 +1,4 @@
-From b43164cd8f1452200891380ba384d0a0e88fc4df Mon Sep 17 00:00:00 2001
+From 8c28295bd04b22903da1547f2e19354a61e44ea0 Mon Sep 17 00:00:00 2001
 From: Christian Hewitt <christianshewitt@gmail.com>
 Date: Sun, 25 Oct 2026 18:56:09 +0000
 Subject: [PATCH] windowing/gbm: move a compressed gui off the only plane the
@@ -28,7 +28,7 @@ Signed-off-by: Christian Hewitt <christianshewitt@gmail.com>
  6 files changed, 139 insertions(+), 65 deletions(-)
 
 diff --git a/xbmc/cores/VideoPlayer/VideoRenderers/HwDecRender/RendererDRMPRIME.cpp b/xbmc/cores/VideoPlayer/VideoRenderers/HwDecRender/RendererDRMPRIME.cpp
-index 40556ef057..97c69d6f9f 100644
+index 40556ef..97c69d6 100644
 --- a/xbmc/cores/VideoPlayer/VideoRenderers/HwDecRender/RendererDRMPRIME.cpp
 +++ b/xbmc/cores/VideoPlayer/VideoRenderers/HwDecRender/RendererDRMPRIME.cpp
 @@ -82,7 +82,14 @@ CBaseRenderer* CRendererDRMPRIME::Create(CVideoBuffer* buffer)
@@ -48,10 +48,10 @@ index 40556ef057..97c69d6f9f 100644
      return new CRendererDRMPRIME();
    }
 diff --git a/xbmc/windowing/gbm/WinSystemGbm.h b/xbmc/windowing/gbm/WinSystemGbm.h
-index 2105a76716..3d1e9ed919 100644
+index 4d71dbd..aa17f1b 100644
 --- a/xbmc/windowing/gbm/WinSystemGbm.h
 +++ b/xbmc/windowing/gbm/WinSystemGbm.h
-@@ -62,6 +62,9 @@ public:
+@@ -74,6 +74,9 @@ public:
    void Unregister(IDispResource* resource) override;
  
    bool SetVideoOutput(const VideoPicture* videoPicture) override;
@@ -62,7 +62,7 @@ index 2105a76716..3d1e9ed919 100644
    void SetColorimetry(const VideoPicture* videoPicture) override;
    KODI::UTILS::Colorimetry GetColorimetry() const override { return m_colorimetry; }
 diff --git a/xbmc/windowing/gbm/WinSystemGbmEGLContext.cpp b/xbmc/windowing/gbm/WinSystemGbmEGLContext.cpp
-index 6f19a9db3f..6d51caf112 100644
+index 6f19a9d..6d51caf 100644
 --- a/xbmc/windowing/gbm/WinSystemGbmEGLContext.cpp
 +++ b/xbmc/windowing/gbm/WinSystemGbmEGLContext.cpp
 @@ -119,20 +119,10 @@ bool CWinSystemGbmEGLContext::CreateNewWindow(const std::string& name,
@@ -249,7 +249,7 @@ index 6f19a9db3f..6d51caf112 100644
  
  bool CWinSystemGbmEGLContext::DestroyWindowSystem()
 diff --git a/xbmc/windowing/gbm/WinSystemGbmEGLContext.h b/xbmc/windowing/gbm/WinSystemGbmEGLContext.h
-index 1580be947e..1b7f42ea55 100644
+index 1580be9..1b7f42e 100644
 --- a/xbmc/windowing/gbm/WinSystemGbmEGLContext.h
 +++ b/xbmc/windowing/gbm/WinSystemGbmEGLContext.h
 @@ -44,6 +44,7 @@ public:
@@ -281,10 +281,10 @@ index 1580be947e..1b7f42ea55 100644
  
  } // namespace GBM
 diff --git a/xbmc/windowing/gbm/drm/DRMUtils.cpp b/xbmc/windowing/gbm/drm/DRMUtils.cpp
-index 6985b887a9..073226af02 100644
+index 7bdf60e..bc7213d 100644
 --- a/xbmc/windowing/gbm/drm/DRMUtils.cpp
 +++ b/xbmc/windowing/gbm/drm/DRMUtils.cpp
-@@ -287,6 +287,37 @@ bool CDRMUtils::FindVideoPlane(uint32_t format, uint64_t modifier)
+@@ -288,6 +288,37 @@ bool CDRMUtils::FindVideoPlane(uint32_t format, uint64_t modifier)
    return false;
  }
  
@@ -323,10 +323,10 @@ index 6985b887a9..073226af02 100644
                                       uint64_t modifier,
                                       uint64_t width,
 diff --git a/xbmc/windowing/gbm/drm/DRMUtils.h b/xbmc/windowing/gbm/drm/DRMUtils.h
-index db4d756946..3afec8d4cc 100644
+index 7f454b1..61567e7 100644
 --- a/xbmc/windowing/gbm/drm/DRMUtils.h
 +++ b/xbmc/windowing/gbm/drm/DRMUtils.h
-@@ -72,6 +72,11 @@ public:
+@@ -77,6 +77,11 @@ public:
    bool FindGuiPlane(uint32_t format, uint64_t modifier);
    bool FindVideoPlane(uint32_t format, uint64_t modifier);
    bool FindVideoAndGuiPlane(uint32_t format, uint64_t modifier, uint64_t width, uint64_t height);
