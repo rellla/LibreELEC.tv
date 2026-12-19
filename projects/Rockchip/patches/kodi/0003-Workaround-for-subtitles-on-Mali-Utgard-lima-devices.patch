@@ -1,4 +1,4 @@
-From 42bdab8f22515295f5ecfab9ca2e97fef7c65a12 Mon Sep 17 00:00:00 2001
+From ea9cd462663d5c9c355f7c48bea55ef622ff9e3f Mon Sep 17 00:00:00 2001
 From: smf007 <froebe@gmail.com>
 Date: Tue, 21 Mar 2023 11:56:45 -0400
 Subject: [PATCH] Workaround for subtitles on Mali Utgard (lima) devices
@@ -13,7 +13,7 @@ Signed-off-by: smf007 <froebe@gmail.com>
  2 files changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/xbmc/cores/VideoPlayer/VideoRenderers/OverlayRendererGLES.cpp b/xbmc/cores/VideoPlayer/VideoRenderers/OverlayRendererGLES.cpp
-index 99e1bd3ff9..8075f89dab 100644
+index 801945e..b3275f0 100644
 --- a/xbmc/cores/VideoPlayer/VideoRenderers/OverlayRendererGLES.cpp
 +++ b/xbmc/cores/VideoPlayer/VideoRenderers/OverlayRendererGLES.cpp
 @@ -444,7 +444,7 @@ void COverlayGlyphGLES::Render(SRenderState& state)
@@ -26,7 +26,7 @@ index 99e1bd3ff9..8075f89dab 100644
      glDrawArrays(GL_TRIANGLES, 0, page.vertexCount);
      CRenderSystemBase::m_GUIElementCount++;
 diff --git a/xbmc/guilib/GUIFontTTFGLES.cpp b/xbmc/guilib/GUIFontTTFGLES.cpp
-index 6554740fc6..42897ee9df 100644
+index fa9aca0..66e7b8b 100644
 --- a/xbmc/guilib/GUIFontTTFGLES.cpp
 +++ b/xbmc/guilib/GUIFontTTFGLES.cpp
 @@ -242,7 +242,7 @@ void CGUIFontTTFGLES::LastEnd()
